@@ -1,0 +1,12 @@
+set,arm,family,mean_r,ci_lo,ci_hi
+"Activation report, qwen2.5-32b (development subjects)",llm_neo,self_report,0.396,0.363,0.427
+"Activation report, qwen2.5-32b (development subjects)",llm_neo,behaviour,0.034,0.007,0.064
+"Activation report, qwen2.5-32b (development subjects)",llm_task_profile,self_report,0.072,0.032,0.113
+"Activation report, qwen2.5-32b (development subjects)",llm_task_profile,behaviour,0.197,0.172,0.224
+"Activation report, qwen2.5-32b (development subjects)",llm_report,self_report,0.014,-0.024,0.051
+"Activation report, qwen2.5-32b (development subjects)",llm_report,behaviour,0.062,0.034,0.09
+"Activation report, qwen2.5-32b (development subjects)",llm_report_shuffled,self_report,-0.041,-0.079,-0.003
+"Activation report, qwen2.5-32b (development subjects)",llm_report_shuffled,behaviour,0.005,-0.024,0.035
+"Activation report, qwen2.5-32b (development subjects)",llm_report - llm_report_shuffled,behaviour,0.057,0.015,0.099
+"Activation report, qwen2.5-32b (development subjects)",llm_report - llm_neo,behaviour,0.028,-0.01,0.067
+"Activation report, qwen2.5-32b (development subjects)",llm_report - llm_task_profile,behaviour,-0.135,-0.169,-0.101

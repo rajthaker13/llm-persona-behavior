@@ -1,0 +1,145 @@
+{
+  "description": "Pre-specified tests on 236 sealed people: LLM given a text profile decoded from the person's task-fMRI maps. Behavior family, mean r over 11 measures, paired bootstrap CI.",
+  "models": [
+    {
+      "model": "Claude Sonnet 5",
+      "own_profile": {
+        "r": 0.201,
+        "lo": 0.154,
+        "hi": 0.244
+      },
+      "another_persons_profile": {
+        "r": -0.001,
+        "lo": -0.06,
+        "hi": 0.053
+      },
+      "personality": {
+        "r": 0.086,
+        "lo": 0.036,
+        "hi": 0.142
+      },
+      "own_vs_another": {
+        "r": 0.202,
+        "lo": 0.134,
+        "hi": 0.273
+      },
+      "own_vs_personality": {
+        "r": 0.114,
+        "lo": 0.049,
+        "hi": 0.176
+      }
+    },
+    {
+      "model": "Claude Haiku 4.5",
+      "own_profile": {
+        "r": 0.17,
+        "lo": 0.122,
+        "hi": 0.214
+      },
+      "another_persons_profile": {
+        "r": 0.012,
+        "lo": -0.043,
+        "hi": 0.066
+      },
+      "personality": {
+        "r": 0.061,
+        "lo": 0.009,
+        "hi": 0.112
+      },
+      "own_vs_another": {
+        "r": 0.158,
+        "lo": 0.092,
+        "hi": 0.229
+      },
+      "own_vs_personality": {
+        "r": 0.109,
+        "lo": 0.049,
+        "hi": 0.172
+      }
+    },
+    {
+      "model": "Llama 3.3 70B",
+      "own_profile": {
+        "r": 0.165,
+        "lo": 0.118,
+        "hi": 0.208
+      },
+      "another_persons_profile": {
+        "r": -0.008,
+        "lo": -0.06,
+        "hi": 0.043
+      },
+      "personality": {
+        "r": 0.087,
+        "lo": 0.031,
+        "hi": 0.139
+      },
+      "own_vs_another": {
+        "r": 0.172,
+        "lo": 0.104,
+        "hi": 0.238
+      },
+      "own_vs_personality": {
+        "r": 0.078,
+        "lo": 0.011,
+        "hi": 0.143
+      }
+    },
+    {
+      "model": "Mistral Small 24B",
+      "own_profile": {
+        "r": 0.132,
+        "lo": 0.082,
+        "hi": 0.184
+      },
+      "another_persons_profile": {
+        "r": 0.032,
+        "lo": -0.03,
+        "hi": 0.091
+      },
+      "personality": {
+        "r": 0.027,
+        "lo": -0.023,
+        "hi": 0.082
+      },
+      "own_vs_another": {
+        "r": 0.1,
+        "lo": 0.027,
+        "hi": 0.18
+      },
+      "own_vs_personality": {
+        "r": 0.105,
+        "lo": 0.04,
+        "hi": 0.173
+      }
+    },
+    {
+      "model": "Qwen 2.5 32B",
+      "own_profile": {
+        "r": 0.089,
+        "lo": 0.044,
+        "hi": 0.133
+      },
+      "another_persons_profile": {
+        "r": 0.047,
+        "lo": -0.002,
+        "hi": 0.094
+      },
+      "personality": {
+        "r": 0.032,
+        "lo": -0.022,
+        "hi": 0.085
+      },
+      "own_vs_another": {
+        "r": 0.042,
+        "lo": -0.017,
+        "hi": 0.101
+      },
+      "own_vs_personality": {
+        "r": 0.058,
+        "lo": -0.006,
+        "hi": 0.121
+      }
+    }
+  ]
+}

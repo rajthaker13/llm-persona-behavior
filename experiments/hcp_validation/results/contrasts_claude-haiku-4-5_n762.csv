@@ -1,0 +1,9 @@
+contrast,family,delta_r,ci_lo,ci_hi
+ridge_demo_neo - ridge_demo,self_report,0.46,0.42,0.501
+ridge_demo_neo - ridge_demo,behaviour,0.078,0.048,0.106
+ridge_task - ridge_demo,self_report,0.002,-0.045,0.047
+ridge_task - ridge_demo,behaviour,0.206,0.17,0.242
+ridge_task - ridge_demo_neo,self_report,-0.459,-0.502,-0.415
+ridge_task - ridge_demo_neo,behaviour,0.128,0.095,0.161
+ridge_demo_neo_plus_task - ridge_demo_neo,self_report,-0.004,-0.008,0.0
+ridge_demo_neo_plus_task - ridge_demo_neo,behaviour,0.132,0.107,0.156

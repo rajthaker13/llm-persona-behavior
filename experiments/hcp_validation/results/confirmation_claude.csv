@@ -1,0 +1,27 @@
+set,arm,family,mean_r,ci_lo,ci_hi
+Trained models,ridge_demo,self_report,0.084,0.043,0.121
+Trained models,ridge_demo,behaviour,0.111,0.071,0.148
+Trained models,ridge_demo_neo,self_report,0.446,0.392,0.5
+Trained models,ridge_demo_neo,behaviour,0.177,0.133,0.222
+Trained models,ridge_task,self_report,0.076,0.01,0.143
+Trained models,ridge_task,behaviour,0.257,0.218,0.295
+Trained models,ridge_demo_neo_plus_task,self_report,0.447,0.392,0.501
+Trained models,ridge_demo_neo_plus_task,behaviour,0.273,0.233,0.311
+Trained models,ridge_task - ridge_demo_neo,behaviour,0.08,0.029,0.127
+Trained models,ridge_demo_neo_plus_task - ridge_demo_neo,behaviour,0.096,0.062,0.126
+LLM claude-haiku-4-5,llm_neo,self_report,0.395,0.339,0.446
+LLM claude-haiku-4-5,llm_neo,behaviour,0.061,0.009,0.112
+LLM claude-haiku-4-5,llm_task_profile,self_report,0.036,-0.045,0.112
+LLM claude-haiku-4-5,llm_task_profile,behaviour,0.17,0.122,0.214
+LLM claude-haiku-4-5,llm_task_profile_shuffled,self_report,-0.014,-0.086,0.058
+LLM claude-haiku-4-5,llm_task_profile_shuffled,behaviour,0.012,-0.043,0.066
+LLM claude-haiku-4-5,llm_task_profile - llm_task_profile_shuffled,behaviour,0.158,0.092,0.229
+LLM claude-haiku-4-5,llm_task_profile - llm_neo,behaviour,0.109,0.049,0.172
+LLM claude-sonnet-5,llm_neo,self_report,0.418,0.362,0.471
+LLM claude-sonnet-5,llm_neo,behaviour,0.086,0.036,0.142
+LLM claude-sonnet-5,llm_task_profile,self_report,0.036,-0.042,0.114
+LLM claude-sonnet-5,llm_task_profile,behaviour,0.201,0.154,0.244
+LLM claude-sonnet-5,llm_task_profile_shuffled,self_report,-0.016,-0.087,0.059
+LLM claude-sonnet-5,llm_task_profile_shuffled,behaviour,-0.001,-0.06,0.053
+LLM claude-sonnet-5,llm_task_profile - llm_task_profile_shuffled,behaviour,0.202,0.134,0.273
+LLM claude-sonnet-5,llm_task_profile - llm_neo,behaviour,0.114,0.049,0.176

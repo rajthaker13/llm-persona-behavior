@@ -1,0 +1,61 @@
+group,arm,mean_r,ci_lo,ci_hi
+trained measures,no_brain,-0.019,-0.033,-0.003
+trained measures,text_other,-0.02,-0.033,-0.006
+trained measures,text,0.029,0.016,0.042
+trained measures,text_tokens_other,0.015,0.001,0.03
+trained measures,text_tokens,0.029,0.014,0.043
+trained measures,decoded_ability_average,0.072,0.057,0.086
+trained measures,ridge_with_labels,0.155,0.135,0.176
+trained measures,text_tokens - text,0.0,-0.015,0.015
+trained measures,text_tokens - text_tokens_other,0.014,0.001,0.026
+trained measures,text - text_other,0.049,0.03,0.068
+trained measures,text_tokens - decoded_ability_average,-0.042,-0.06,-0.027
+trained measures,ridge_with_labels - text_tokens,0.125,0.102,0.149
+unseen cognition,no_brain,0.0,-0.032,0.035
+unseen cognition,text_other,-0.014,-0.058,0.028
+unseen cognition,text,0.17,0.128,0.211
+unseen cognition,text_tokens_other,0.132,0.089,0.174
+unseen cognition,text_tokens,0.173,0.127,0.218
+unseen cognition,decoded_ability_average,0.354,0.312,0.39
+unseen cognition,ridge_with_labels,0.364,0.327,0.399
+unseen cognition,text_tokens - text,0.003,-0.046,0.056
+unseen cognition,text_tokens - text_tokens_other,0.041,0.002,0.08
+unseen cognition,text - text_other,0.184,0.12,0.248
+unseen cognition,text_tokens - decoded_ability_average,-0.181,-0.223,-0.137
+unseen cognition,ridge_with_labels - text_tokens,0.191,0.147,0.237
+unseen decision,no_brain,-0.001,-0.064,0.059
+unseen decision,text_other,-0.008,-0.065,0.048
+unseen decision,text,-0.011,-0.078,0.054
+unseen decision,text_tokens_other,0.086,0.024,0.146
+unseen decision,text_tokens,0.093,0.036,0.152
+unseen decision,decoded_ability_average,0.198,0.14,0.254
+unseen decision,ridge_with_labels,0.262,0.202,0.315
+unseen decision,text_tokens - text,0.104,0.039,0.17
+unseen decision,text_tokens - text_tokens_other,0.007,-0.046,0.059
+unseen decision,text - text_other,-0.003,-0.085,0.081
+unseen decision,text_tokens - decoded_ability_average,-0.105,-0.171,-0.041
+unseen decision,ridge_with_labels - text_tokens,0.169,0.099,0.241
+unseen self_report,no_brain,-0.014,-0.074,0.042
+unseen self_report,text_other,-0.006,-0.046,0.034
+unseen self_report,text,0.006,-0.029,0.042
+unseen self_report,text_tokens_other,-0.003,-0.042,0.035
+unseen self_report,text_tokens,0.022,-0.017,0.062
+unseen self_report,decoded_ability_average,0.06,0.026,0.095
+unseen self_report,ridge_with_labels,0.088,0.033,0.147
+unseen self_report,text_tokens - text,0.016,-0.031,0.059
+unseen self_report,text_tokens - text_tokens_other,0.025,-0.009,0.056
+unseen self_report,text - text_other,0.012,-0.041,0.068
+unseen self_report,text_tokens - decoded_ability_average,-0.038,-0.08,0.005
+unseen self_report,ridge_with_labels - text_tokens,0.066,-0.002,0.139
+"unseen, all",no_brain,-0.004,-0.035,0.028
+"unseen, all",text_other,-0.011,-0.037,0.017
+"unseen, all",text,0.084,0.053,0.115
+"unseen, all",text_tokens_other,0.087,0.056,0.119
+"unseen, all",text_tokens,0.115,0.085,0.146
+"unseen, all",decoded_ability_average,0.241,0.212,0.268
+"unseen, all",ridge_with_labels,0.27,0.242,0.298
+"unseen, all",text_tokens - text,0.031,-0.003,0.064
+"unseen, all",text_tokens - text_tokens_other,0.029,0.002,0.055
+"unseen, all",text - text_other,0.095,0.051,0.136
+"unseen, all",text_tokens - decoded_ability_average,-0.126,-0.155,-0.095
+"unseen, all",ridge_with_labels - text_tokens,0.154,0.121,0.189

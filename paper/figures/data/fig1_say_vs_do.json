@@ -1,0 +1,162 @@
+{
+  "description": "LLM given a person's Big Five predicts that person's scores. Pearson r averaged across 16 self-report and 11 measured-behavior targets, 95% bootstrap CI. HCP Young Adult.",
+  "models": [
+    {
+      "model": "Claude Opus 5",
+      "n": 600,
+      "self_report": {
+        "r": 0.493,
+        "lo": 0.46,
+        "hi": 0.523
+      },
+      "behaviour": {
+        "r": 0.091,
+        "lo": 0.058,
+        "hi": 0.123
+      },
+      "shuffled_self_report": {
+        "r": 0.013,
+        "lo": -0.038,
+        "hi": 0.064
+      },
+      "shuffled_behaviour": {
+        "r": 0.023,
+        "lo": -0.012,
+        "hi": 0.058
+      }
+    },
+    {
+      "model": "Claude Sonnet 5",
+      "n": 1190,
+      "self_report": {
+        "r": 0.439,
+        "lo": 0.413,
+        "hi": 0.464
+      },
+      "behaviour": {
+        "r": 0.068,
+        "lo": 0.043,
+        "hi": 0.091
+      },
+      "shuffled_self_report": {
+        "r": 0.001,
+        "lo": -0.031,
+        "hi": 0.036
+      },
+      "shuffled_behaviour": {
+        "r": -0.012,
+        "lo": -0.036,
+        "hi": 0.012
+      }
+    },
+    {
+      "model": "Claude Haiku 4.5",
+      "n": 1190,
+      "self_report": {
+        "r": 0.42,
+        "lo": 0.394,
+        "hi": 0.446
+      },
+      "behaviour": {
+        "r": 0.069,
+        "lo": 0.044,
+        "hi": 0.096
+      },
+      "shuffled_self_report": {
+        "r": 0.008,
+        "lo": -0.029,
+        "hi": 0.043
+      },
+      "shuffled_behaviour": {
+        "r": -0.008,
+        "lo": -0.037,
+        "hi": 0.018
+      }
+    },
+    {
+      "model": "Llama 3.3 70B",
+      "n": 1190,
+      "self_report": {
+        "r": 0.39,
+        "lo": 0.363,
+        "hi": 0.416
+      },
+      "behaviour": {
+        "r": 0.079,
+        "lo": 0.052,
+        "hi": 0.106
+      },
+      "shuffled_self_report": {
+        "r": 0.002,
+        "lo": -0.029,
+        "hi": 0.037
+      },
+      "shuffled_behaviour": {
+        "r": 0.006,
+        "lo": -0.02,
+        "hi": 0.033
+      }
+    },
+    {
+      "model": "Qwen 2.5 32B",
+      "n": 1190,
+      "self_report": {
+        "r": 0.388,
+        "lo": 0.361,
+        "hi": 0.412
+      },
+      "behaviour": {
+        "r": 0.035,
+        "lo": 0.012,
+        "hi": 0.057
+      },
+      "shuffled_self_report": {
+        "r": 0.008,
+        "lo": -0.024,
+        "hi": 0.041
+      },
+      "shuffled_behaviour": {
+        "r": -0.005,
+        "lo": -0.031,
+        "hi": 0.02
+      }
+    },
+    {
+      "model": "Mistral Small 24B",
+      "n": 1190,
+      "self_report": {
+        "r": 0.377,
+        "lo": 0.349,
+        "hi": 0.403
+      },
+      "behaviour": {
+        "r": 0.024,
+        "lo": 0.001,
+        "hi": 0.049
+      },
+      "shuffled_self_report": {
+        "r": 0.016,
+        "lo": -0.018,
+        "hi": 0.053
+      },
+      "shuffled_behaviour": {
+        "r": 0.002,
+        "lo": -0.02,
+        "hi": 0.025
+      }
+    }
+  ],
+  "ridge_ceiling_n1190": {
+    "self_report": {
+      "r": 0.486,
+      "lo": 0.462,
+      "hi": 0.509
+    },
+    "behaviour": {
+      "r": 0.17,
+      "lo": 0.148,
+      "hi": 0.193
+    }
+  },
+  "note": "Opus 5 was run on 600 people; its matched ridge ceiling is 0.515 / 0.159."
+}

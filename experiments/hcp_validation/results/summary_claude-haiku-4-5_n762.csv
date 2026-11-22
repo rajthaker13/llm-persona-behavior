@@ -1,0 +1,9 @@
+arm,family,mean_r,ci_lo,ci_hi
+ridge_demo,self_report,0.043,0.015,0.071
+ridge_demo,behaviour,0.08,0.054,0.105
+ridge_demo_neo,self_report,0.503,0.472,0.533
+ridge_demo_neo,behaviour,0.158,0.13,0.187
+ridge_task,self_report,0.044,0.009,0.079
+ridge_task,behaviour,0.286,0.26,0.312
+ridge_demo_neo_plus_task,self_report,0.5,0.467,0.529
+ridge_demo_neo_plus_task,behaviour,0.289,0.263,0.316

@@ -1,0 +1,9 @@
+contrast,family,delta_r,ci_lo,ci_hi
+llm_neo - llm_demo,self_report,0.429,0.402,0.454
+llm_neo - llm_demo,behaviour,0.027,-0.001,0.054
+llm_neo - llm_shuffled,self_report,0.437,0.394,0.478
+llm_neo - llm_shuffled,behaviour,0.08,0.045,0.115
+ridge_demo_neo - ridge_demo,self_report,0.429,0.395,0.463
+ridge_demo_neo - ridge_demo,behaviour,0.092,0.071,0.115
+ridge_demo_neo - llm_neo,self_report,0.047,0.036,0.059
+ridge_demo_neo - llm_neo,behaviour,0.103,0.077,0.129

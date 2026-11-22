@@ -1,0 +1,11 @@
+arm,family,mean_r,ci_lo,ci_hi
+ridge_demo,self_report,0.057,0.033,0.081
+ridge_demo,behaviour,0.079,0.059,0.099
+ridge_demo_neo,self_report,0.486,0.462,0.509
+ridge_demo_neo,behaviour,0.17,0.148,0.193
+llm_demo,self_report,0.01,0.005,0.015
+llm_demo,behaviour,0.04,0.025,0.055
+llm_neo,self_report,0.439,0.413,0.464
+llm_neo,behaviour,0.068,0.043,0.091
+llm_shuffled,self_report,0.001,-0.031,0.036
+llm_shuffled,behaviour,-0.012,-0.036,0.012

@@ -1,0 +1,34 @@
+{
+  "description": "Development people with complete in-scanner data (n=748). Maps add +0.020 [+0.011, +0.029] beyond in-scanner performance.",
+  "arms": [
+    {
+      "information": "Personality",
+      "r": 0.13,
+      "lo": 0.103,
+      "hi": 0.156
+    },
+    {
+      "information": "Task-fMRI maps",
+      "r": 0.264,
+      "lo": 0.237,
+      "hi": 0.29
+    },
+    {
+      "information": "In-scanner task performance",
+      "r": 0.318,
+      "lo": 0.292,
+      "hi": 0.344
+    },
+    {
+      "information": "Performance + maps",
+      "r": 0.337,
+      "lo": 0.312,
+      "hi": 0.363
+    }
+  ],
+  "maps_beyond_performance": {
+    "r": 0.02,
+    "lo": 0.011,
+    "hi": 0.029
+  }
+}

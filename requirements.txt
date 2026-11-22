@@ -1,0 +1,19 @@
+# Local analysis environment, pinned from the project's Python 3.11.6 environment.
+# The figures in paper/figures were rendered with matplotlib 3.8.2.
+# GPU code runs in the Modal images defined in the *_modal.py files: the adapters pin
+# torch 2.5.1 and transformers 4.46.3; oss_modal.py installs vLLM unpinned, and the
+# vLLM version used for the open-weights runs was not recorded.
+numpy==2.0.2
+pandas==2.2.3
+scipy==1.15.2
+scikit-learn==1.6.1
+h5py==3.13.0
+nibabel==5.4.2
+nilearn==0.13.1
+matplotlib==3.10.0
+tqdm==4.67.1
+requests==2.32.3
+boto3==1.42.83
+python-dotenv==1.0.1
+anthropic==0.89.0
+modal==1.4.1

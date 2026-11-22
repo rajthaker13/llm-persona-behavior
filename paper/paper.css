@@ -1,0 +1,40 @@
+@page {
+  size: Letter;
+  margin: 0.9in 0.95in 0.9in 0.95in;
+  @bottom-center { content: counter(page); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 8.5pt; color: #6b6a66; }
+}
+@page :first { @bottom-center { content: none; } }
+
+html { font-family: "Charter", "Iowan Old Style", "Georgia", serif; font-size: 10.4pt; line-height: 1.42; color: #111; }
+body { margin: 0; }
+
+header#title-block-header { text-align: center; margin-bottom: 18px; }
+h1.title { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 600; font-size: 17pt; line-height: 1.2; letter-spacing: -0.2px; margin: 0 0 10px; }
+p.author { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10.5pt; margin: 0 0 3px; }
+p.date { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 8.8pt; color: #6b6a66; margin: 0; text-transform: uppercase; letter-spacing: 0.6px; }
+
+.abstract { margin: 14px 30px 18px; font-size: 9.6pt; line-height: 1.42; }
+.abstract p { margin: 0; text-align: justify; hyphens: auto; }
+
+h2 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11.5pt; font-weight: 600; margin: 18px 0 6px; page-break-after: avoid; }
+h3 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10.2pt; font-weight: 600; margin: 14px 0 4px; page-break-after: avoid; }
+p { margin: 0 0 7px; text-align: justify; hyphens: auto; }
+ol, ul { margin: 0 0 8px; padding-left: 20px; }
+li { margin: 0 0 3px; }
+
+figure { margin: 10px 0 12px; page-break-inside: avoid; text-align: center; }
+figure img { width: 100%; max-width: 6.4in; }
+figcaption { font-size: 8.8pt; line-height: 1.35; color: #333; text-align: left; margin-top: 4px; }
+
+table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 8.4pt; page-break-inside: avoid; }
+thead th { border-top: 1.2px solid #111; border-bottom: 0.8px solid #111; font-weight: 600; text-align: left; padding: 4px 6px; vertical-align: bottom; }
+tbody td { padding: 3px 5px; border-bottom: 0.4px solid #e2e1dd; }
+td:not(:first-child) { white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 1.2px solid #111; }
+td:not(:first-child), th:not(:first-child) { text-align: right; }
+
+.refs ol { font-size: 8.8pt; line-height: 1.35; padding-left: 22px; }
+.refs li { margin-bottom: 3px; text-align: left; }
+em { font-style: italic; }
+code { font-size: 9pt; }
+header#title-block-header p { text-align: center; }

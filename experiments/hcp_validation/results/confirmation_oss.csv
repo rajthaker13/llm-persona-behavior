@@ -1,0 +1,27 @@
+set,arm,family,mean_r,ci_lo,ci_hi
+Trained models,ridge_demo,self_report,0.084,0.043,0.121
+Trained models,ridge_demo,behaviour,0.111,0.071,0.148
+Trained models,ridge_demo_neo,self_report,0.446,0.392,0.5
+Trained models,ridge_demo_neo,behaviour,0.177,0.133,0.222
+Trained models,ridge_task,self_report,0.076,0.01,0.143
+Trained models,ridge_task,behaviour,0.257,0.218,0.295
+Trained models,ridge_demo_neo_plus_task,self_report,0.447,0.392,0.501
+Trained models,ridge_demo_neo_plus_task,behaviour,0.273,0.233,0.311
+Trained models,ridge_task - ridge_demo_neo,behaviour,0.08,0.029,0.127
+Trained models,ridge_demo_neo_plus_task - ridge_demo_neo,behaviour,0.096,0.062,0.126
+LLM qwen2.5-32b,llm_neo,self_report,0.358,0.302,0.414
+LLM qwen2.5-32b,llm_neo,behaviour,0.032,-0.022,0.085
+LLM qwen2.5-32b,llm_task_profile,self_report,0.032,-0.042,0.105
+LLM qwen2.5-32b,llm_task_profile,behaviour,0.089,0.044,0.133
+LLM qwen2.5-32b,llm_task_profile_shuffled,self_report,-0.017,-0.086,0.055
+LLM qwen2.5-32b,llm_task_profile_shuffled,behaviour,0.047,-0.002,0.094
+LLM qwen2.5-32b,llm_task_profile - llm_task_profile_shuffled,behaviour,0.042,-0.017,0.101
+LLM qwen2.5-32b,llm_task_profile - llm_neo,behaviour,0.058,-0.006,0.121
+LLM mistral-small-24b,llm_neo,self_report,0.358,0.299,0.417
+LLM mistral-small-24b,llm_neo,behaviour,0.027,-0.023,0.082
+LLM mistral-small-24b,llm_task_profile,self_report,0.036,-0.034,0.109
+LLM mistral-small-24b,llm_task_profile,behaviour,0.132,0.082,0.184
+LLM mistral-small-24b,llm_task_profile_shuffled,self_report,-0.014,-0.081,0.062
+LLM mistral-small-24b,llm_task_profile_shuffled,behaviour,0.032,-0.03,0.091
+LLM mistral-small-24b,llm_task_profile - llm_task_profile_shuffled,behaviour,0.1,0.027,0.18
+LLM mistral-small-24b,llm_task_profile - llm_neo,behaviour,0.105,0.04,0.173
