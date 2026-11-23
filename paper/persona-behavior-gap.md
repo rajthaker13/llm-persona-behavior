@@ -334,7 +334,7 @@ performance in disguise. If the goal is to simulate what people do, condition on
 
 ## Disclosure, data and code
 
-Code was written with AI assistance (Claude Code). Only derived percentile profiles with no identifiers (gender,
+The code, the analyses and much of this text were produced with substantial AI assistance (Claude Code), directed and reviewed by the author. Every reported number was re-checked against the saved outputs. Only derived percentile profiles with no identifiers (gender,
 age band and percentile ranks) were sent to the Anthropic API; open-weights models ran on rented GPUs. Every
 number in this paper comes from the saved aggregate result files in the repository or is printed by its
 analysis scripts, and figure data are provided alongside the figures. HCP data were provided by the Human

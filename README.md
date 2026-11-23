@@ -110,7 +110,7 @@ Full list in Section 7 of the paper.
 
 ## AI assistance
 
-The code was written with AI assistance (Claude Code) and has not been independently reviewed. Three analyses
+The code, the analyses and much of the paper text were produced with substantial AI assistance (Claude Code), directed and reviewed by the author. The code has not been independently reviewed. Three analyses
 whose original runs were not saved as scripts were re-implemented in `supplementary.py`; they reproduce the
 reported numbers exactly. Prompt and measure text sent to the models keeps its original British spelling,
 because changing it would change the prompts and their cache keys.
