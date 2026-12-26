@@ -14,6 +14,16 @@ Five models were evaluated on 1,190 adults. The Opus 5 run used 600. [Figure dat
 
 Three short cognitive tests closed more of the behavioral prediction gap than 16 additional questionnaires. Profiles decoded from task fMRI also helped four of five models in a held-out group of 236 people. Nearly all that signal was available from how well people performed the tasks in the scanner.
 
+## Check the result
+
+Run this from the repository root with Python 3. It prints the six model scores and checks the plotted correlations, shuffled controls, ridge baseline and confidence intervals against the published CSV summaries. No model access or participant data is needed.
+
+```sh
+python3 scripts/check_figure1.py
+```
+
+This checks agreement between the summaries and Figure 1. Repeating the full analysis requires the [source data](#reproducing).
+
 ## Rebuild the figures
 
 The aggregate results are included. To regenerate all four figures and their JSON data, run these commands from the repository root in a Python environment.
@@ -118,26 +128,7 @@ dataset of healthy young US adults. Several design choices were made after early
 exploratory. The development/sealed split is not distributed (see above). Some arms ran on a subset of models.
 Full list in Section 7 of the paper.
 
-## AI assistance
-
-The code, the analyses and much of the paper text were produced with substantial AI assistance (Claude Code), directed and reviewed by the author. The code has not been independently reviewed. Three analyses
-whose original runs were not saved as scripts were re-implemented in `supplementary.py`; they reproduce the
-reported numbers exactly. Prompt and measure text sent to the models keeps its original British spelling,
-because changing it would change the prompts and their cache keys.
-
-## Future work on the code
-
-These were left alone so that no reported number could move:
-
-- Rename the adapter scripts (`adapter.py`, `adapter1cv.py`, `adapter2.py`) to `adapter_v1.py`,
-  `adapter_v1_crossfit.py` and `adapter_v2.py`, and share one Modal training core between `adapter_modal.py`
-  and `adapter2_modal.py`.
-- Move `col_r` (four copies), the ridge alpha grids and the HCP S3 helpers into `common.py`, and drop the
-  `sys.path` import of `scripts/compute_hcp_fc.py`.
-- Rename the `fc_*` arms, which are also used for task maps (`--brain task`).
-- Tag `confirm.py` output by model; save the adapter version 1 cross-fit summary to a file; use one bootstrap
-  count everywhere (now 2,000, except 500 and 1,000 in the adapter analyses).
-- Pin the vLLM version and the CBIG atlas download; add smoke tests on synthetic data.
+The code has not been independently reviewed. Three analyses were reconstructed in [supplementary.py](experiments/hcp_validation/supplementary.py) from the original runs and reproduce the reported numbers. The prompts retain their original spelling to preserve cache keys.
 
 ## Acknowledgements
 
