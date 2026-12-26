@@ -2,18 +2,28 @@
 
 **Raj Thaker** · working paper, not peer reviewed · November 2026 · [PDF](paper/persona-behavior-gap.pdf)
 
-Language-model "personas" are often built by conditioning a model on a person's questionnaire answers. On
-1,190 adults from the Human Connectome Project, six models from four developers, given a person's measured
-Big Five, predict that person's other **self-report** scales nearly as well as a supervised model with the same
-inputs (mean r = 0.38–0.49 against 0.49), but predict their **measured behavior** poorly (0.02–0.09 against
-0.17). Asked for these correlations directly, three Claude models get the sign of the trait–behavior
-correlation wrong in about a third of cases; supplying the true correlations closes 40–50% of the gap for the two
-models tested, and three short measured cognitive scores close far more than 16 further questionnaires. A profile decoded from task fMRI helps models
-predict behavior (confirmed on 236 sealed people for four of five models), but nearly all of that signal is also
-available from how well people performed the tasks in the scanner. Persona simulations built from self-report
-reproduce self-image; to simulate behavior, condition on measured behavior.
+Given a person's Big Five personality scores, can a language model predict how that person will perform on a task?
 
-![Figure 1: personas reproduce self-report, not behavior](paper/figures/fig1_say_vs_do.png)
+I tested six models on data from the Human Connectome Project. Across 16 self-report measures, the models' predictions correlated with the answers people gave (**mean Pearson r = 0.38–0.49**). Across 11 behavioral measures, the same models scored **0.02–0.09**. A ridge regression using the same inputs scored 0.49 and 0.17, respectively, on the full sample.
+
+![Predictions for questionnaire responses and measured behavior across six models, with bootstrap intervals](paper/figures/fig1_say_vs_do.png)
+
+Five models were evaluated on 1,190 adults. The Opus 5 run used 600. [Figure data and intervals](paper/figures/data/fig1_say_vs_do.json) · [Paper in Markdown](paper/persona-behavior-gap.md)
+
+## What helped?
+
+Three short cognitive tests closed more of the behavioral prediction gap than 16 additional questionnaires. Profiles decoded from task fMRI also helped four of five models in a held-out group of 236 people. Nearly all that signal was available from how well people performed the tasks in the scanner.
+
+## Rebuild the figures
+
+The aggregate results are included. To regenerate all four figures and their JSON data, run these commands from the repository root in a Python environment.
+
+```sh
+python -m pip install matplotlib pandas
+python paper/make_figures.py
+```
+
+This recreates the plots without participant records or model calls. For the underlying experiments, see [data access and reproduction](#reproducing) and [the original split limitation](#what-can-be-regenerated).
 
 ## What is here
 
