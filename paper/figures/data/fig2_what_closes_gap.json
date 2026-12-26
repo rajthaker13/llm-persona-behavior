@@ -1,8 +1,8 @@
 {
-  "description": "Behavior prediction when information is added to the Big Five. 95% bootstrap CI. null = arm not run for that model.",
+  "description": "Each row adds information to age band, gender and Big Five separately. Mean r for 11 lab tasks on 600 participants, with 95% bootstrap intervals. The source pool has 590 people. Null indicates an untested arm or no corresponding ridge comparison.",
   "conditions": [
     {
-      "condition": "Personality only",
+      "condition": "Demographics + Big Five",
       "haiku_4_5": {
         "r": 0.069,
         "lo": 0.032,
@@ -48,7 +48,7 @@
       "ridge": null
     },
     {
-      "condition": "+ table of true trait\u2013behavior r",
+      "condition": "+ source correlations",
       "haiku_4_5": {
         "r": 0.121,
         "lo": 0.088,
@@ -62,7 +62,7 @@
       "ridge": null
     },
     {
-      "condition": "+ 3 measured cognitive scores",
+      "condition": "+ 3 cognitive scores",
       "haiku_4_5": {
         "r": 0.258,
         "lo": 0.223,
@@ -77,6 +77,20 @@
         "r": 0.353,
         "lo": 0.32,
         "hi": 0.383
+      }
+    },
+    {
+      "condition": "+ 16 scales and 3 scores",
+      "haiku_4_5": {
+        "r": 0.251,
+        "lo": 0.217,
+        "hi": 0.281
+      },
+      "sonnet_5": null,
+      "ridge": {
+        "r": 0.343,
+        "lo": 0.311,
+        "hi": 0.373
       }
     }
   ]

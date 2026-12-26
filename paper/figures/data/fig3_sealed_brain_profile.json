@@ -1,5 +1,5 @@
 {
-  "description": "Pre-specified tests on 236 sealed people: LLM given a text profile decoded from the person's task-fMRI maps. Behavior family, mean r over 11 measures, paired bootstrap CI.",
+  "description": "Task-map holdout (236 eligible). Age band and gender stay fixed. The decoded profile contains Big Five and three cognitive scores. Contrasts compare it to a shuffled decoded profile and to measured Big Five. Mean r over 11 lab tasks, paired 95% bootstrap intervals.",
   "models": [
     {
       "model": "Claude Sonnet 5",

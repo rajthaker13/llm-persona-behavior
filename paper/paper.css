@@ -1,40 +1,72 @@
 @page {
   size: Letter;
-  margin: 0.9in 0.95in 0.9in 0.95in;
+  margin: 0.74in 0.88in 0.72in;
   @bottom-center { content: counter(page); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 8.5pt; color: #6b6a66; }
 }
 @page :first { @bottom-center { content: none; } }
 
-html { font-family: "Charter", "Iowan Old Style", "Georgia", serif; font-size: 10.4pt; line-height: 1.42; color: #111; }
+html { font-family: "Charter", "Iowan Old Style", "Georgia", serif; font-size: 10.5pt; line-height: 1.37; color: #111; }
 body { margin: 0; }
 
 header#title-block-header { text-align: center; margin-bottom: 18px; }
 h1.title { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 600; font-size: 17pt; line-height: 1.2; letter-spacing: -0.2px; margin: 0 0 10px; }
 p.author { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10.5pt; margin: 0 0 3px; }
-p.date { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 8.8pt; color: #6b6a66; margin: 0; text-transform: uppercase; letter-spacing: 0.6px; }
+p.date { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 8.8pt; color: #6b6a66; margin: 0; letter-spacing: 0.25px; }
 
 .abstract { margin: 14px 30px 18px; font-size: 9.6pt; line-height: 1.42; }
-.abstract p { margin: 0; text-align: justify; hyphens: auto; }
+.abstract p { margin: 0; text-align: left; hyphens: manual; }
 
-h2 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11.5pt; font-weight: 600; margin: 18px 0 6px; page-break-after: avoid; }
-h3 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10.2pt; font-weight: 600; margin: 14px 0 4px; page-break-after: avoid; }
-p { margin: 0 0 7px; text-align: justify; hyphens: auto; }
+h2 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 12.5pt; font-weight: 600; margin: 18px 0 6px; page-break-after: avoid; }
+h3 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10.7pt; font-weight: 600; margin: 14px 0 4px; page-break-after: avoid; }
+p { margin: 0 0 7px; text-align: left; hyphens: manual; }
 ol, ul { margin: 0 0 8px; padding-left: 20px; }
 li { margin: 0 0 3px; }
 
-figure { margin: 10px 0 12px; page-break-inside: avoid; text-align: center; }
-figure img { width: 100%; max-width: 6.4in; }
+figure { margin: 10px 0 11px; page-break-inside: avoid; text-align: center; }
+figure img { display: block; width: 100%; max-width: 6.4in; margin: 0 auto; }
 figcaption { font-size: 8.8pt; line-height: 1.35; color: #333; text-align: left; margin-top: 4px; }
 
-table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 8.4pt; page-break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 8.7pt; font-variant-numeric: tabular-nums; page-break-inside: avoid; }
 thead th { border-top: 1.2px solid #111; border-bottom: 0.8px solid #111; font-weight: 600; text-align: left; padding: 4px 6px; vertical-align: bottom; }
-tbody td { padding: 3px 5px; border-bottom: 0.4px solid #e2e1dd; }
+tbody td { padding: 2.5px 5px; border-bottom: 0.4px solid #e2e1dd; }
 td:not(:first-child) { white-space: nowrap; }
 tbody tr:last-child td { border-bottom: 1.2px solid #111; }
 td:not(:first-child), th:not(:first-child) { text-align: right; }
 
-.refs ol { font-size: 8.8pt; line-height: 1.35; padding-left: 22px; }
-.refs li { margin-bottom: 3px; text-align: left; }
+.refs ol { font-size: 8.6pt; line-height: 1.26; padding-left: 22px; }
+.refs li { margin-bottom: 3px; text-align: left; break-inside: avoid; }
 em { font-style: italic; }
 code { font-size: 9pt; }
 header#title-block-header p { text-align: center; }
+
+table col { width: auto !important; }
+th:first-child, td:first-child { padding-left: 2px; }
+th:last-child, td:last-child { padding-right: 2px; }
+p, li { orphans: 2; widows: 2; }
+
+@media print {
+  #related-work, #methods, #elicited-correlations-and-additional-information,
+  #results, #correlation-estimates-matched-self-report-patterns-more-closely,
+  #brain-data-and-task-performance, #discussion, #disclosure-data-and-code {
+    break-before: page;
+    margin-top: 0;
+  }
+  ul li { break-inside: avoid; }
+  #adding-information-to-the-profile + figure img { max-width: 5.95in; }
+  #disclosure-data-and-code ~ p { font-size: 9.7pt; line-height: 1.31; }
+  #references { margin-top: 12px; }
+}
+
+@media screen {
+  html { font-size: 1.05rem; line-height: 1.55; }
+  body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+  .abstract { margin: 1.25rem 0; font-size: 0.96rem; }
+  h2 { font-size: 1.28rem; margin-top: 1.75rem; }
+  h3 { font-size: 1.1rem; margin-top: 1.25rem; }
+  p { margin-bottom: 0.75rem; }
+  figure img { max-width: 100%; }
+  figcaption, table, .refs ol { font-size: 0.88rem; }
+  table { display: block; overflow-x: auto; }
+  th, td { white-space: nowrap; }
+  tr > :first-child { width: 100%; }
+}

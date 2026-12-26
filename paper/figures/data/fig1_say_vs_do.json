@@ -1,5 +1,5 @@
 {
-  "description": "LLM given a person's Big Five predicts that person's scores. Pearson r averaged across 16 self-report and 11 measured-behavior targets, 95% bootstrap CI. HCP Young Adult.",
+  "description": "HCP Young Adult. Inputs are age band, gender and Big Five scores. Mean Pearson r across 16 self-report scales or 11 lab tasks, with 95% participant bootstrap intervals.",
   "models": [
     {
       "model": "Claude Opus 5",
@@ -158,5 +158,17 @@
       "hi": 0.193
     }
   },
-  "note": "Opus 5 was run on 600 people; its matched ridge ceiling is 0.515 / 0.159."
+  "ridge_matched_n600": {
+    "self_report": {
+      "r": 0.515,
+      "lo": 0.482,
+      "hi": 0.546
+    },
+    "behaviour": {
+      "r": 0.159,
+      "lo": 0.125,
+      "hi": 0.193
+    }
+  },
+  "note": "Opus 5 was scored on 600 people. Its matched ridge benchmark is 0.515 / 0.159 (self-report / lab tasks), using full-cohort out-of-fold predictions."
 }

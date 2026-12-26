@@ -1,9 +1,9 @@
 """
 Build the paper's figures from the saved result files.
 
-Every plotted number is read from experiments/hcp_validation/results/ (or, for the
-confound analysis, from confounds_summary.csv) and written to figures/data/*.json
-with the figure, so the figures and the JSON always agree.
+Read estimates and intervals from experiments/hcp_validation/results/ and
+save the values alongside the plots in figures/data/*.json. The Figure 1
+JSON retains its original ridge_ceiling_n1190 key for downstream readers.
 
     python paper/make_figures.py
 """
@@ -49,6 +49,7 @@ plt.rcParams.update({
     "savefig.facecolor": SURFACE,
     "legend.frameon": False,
     "svg.fonttype": "none",
+    "svg.hashsalt": "persona-behavior-gap",
 })
 
 
@@ -63,8 +64,12 @@ def cell(df: pd.DataFrame, arm: str, fam: str) -> dict:
 
 def save(fig: plt.Figure, name: str, payload: dict) -> None:
     fig.savefig(OUT / f"{name}.png", dpi=220, bbox_inches="tight")
-    fig.savefig(OUT / f"{name}.svg", bbox_inches="tight")
-    (DATA / f"{name}.json").write_text(json.dumps(payload, indent=2))
+    svg = OUT / f"{name}.svg"
+    fig.savefig(svg, bbox_inches="tight", metadata={"Date": None})
+    # Matplotlib adds trailing spaces to multiline path coordinates.
+    lines = svg.read_text(encoding="utf-8").splitlines()
+    svg.write_text("\n".join(line.rstrip() for line in lines) + "\n", encoding="utf-8")
+    (DATA / f"{name}.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     plt.close(fig)
 
 
@@ -79,7 +84,7 @@ def dot(ax, x, y, lo, hi, color, hollow=False):
                linewidths=1.6 if hollow else 1.4, zorder=3)
 
 
-# ── Figure 1: personas reproduce self-report, not behavior ────────────────────
+# ── Figure 1: self-report and lab task prediction ─────────────────────────────
 MODELS = [
     ("Claude Opus 5", "summary_claude-opus-5_n600.csv"),
     ("Claude Sonnet 5", "summary_claude-sonnet-5_n1190.csv"),
@@ -97,8 +102,10 @@ for name, f in MODELS:
                  "shuffled_self_report": cell(s, "llm_shuffled", "self_report"),
                  "shuffled_behaviour": cell(s, "llm_shuffled", "behaviour")})
 full = summary(RES / "summary_claude-sonnet-5_n1190.csv")
-ceiling = {"self_report": cell(full, "ridge_demo_neo", "self_report"),
-           "behaviour": cell(full, "ridge_demo_neo", "behaviour")}
+opus = summary(RES / "summary_claude-opus-5_n600.csv")
+ridge = {f: cell(full, "ridge_demo_neo", f) for f in ("self_report", "behaviour")}
+matched = {f: cell(opus, "ridge_demo_neo", f) for f in ridge}
+opus_self, opus_task = matched["self_report"]["r"], matched["behaviour"]["r"]
 
 fig, ax = plt.subplots(figsize=(6.4, 3.1))
 grid_x(ax)
@@ -107,33 +114,40 @@ for y, row in zip(ys, rows):
     for fam, color in (("self_report", BLUE), ("behaviour", ORANGE)):
         c = row[fam]
         dot(ax, c["r"], y, c["lo"], c["hi"], color)
-for fam, color, label in (("self_report", BLUE, "Supervised ceiling,\nself-report"),
-                          ("behaviour", ORANGE, "Supervised ceiling,\nbehavior")):
-    v = ceiling[fam]["r"]
+for fam, color, label in (("self_report", BLUE, "Ridge (n = 1,190)\nself-report"),
+                          ("behaviour", ORANGE, "Ridge (n = 1,190)\nlab tasks")):
+    v = ridge[fam]["r"]
     ax.axvline(v, color=color, linewidth=1.2, linestyle=(0, (3, 2)), alpha=0.9, zorder=1)
     ax.text(v + 0.006, len(rows) - 0.35, label, fontsize=7.5, color=INK2, va="bottom", ha="left")
+# Keep the original axis limits, row centers and data geometry for the animation.
+ax.text(0.315, ys[0], f"Matched ridge (n = 600)\n{opus_task:.3f} tasks, {opus_self:.3f} self-report",
+        ha="center", va="center", fontsize=7.5, color=INK2,
+        bbox={"facecolor": SURFACE, "edgecolor": "none", "pad": 1.5})
 ax.set_yticks(ys, [r["model"] for r in rows])
 ax.set_xlim(-0.02, 0.62)
 ax.set_ylim(-0.6, len(rows) + 0.25)
 ax.set_xlabel("Correlation with the person's real score (mean r across measures)")
 ax.scatter([], [], s=46, color=BLUE, label="Self-report scales (16)")
 ax.scatter([], [], s=46, color=ORANGE, label="Measured behavior (11)")
-ax.legend(loc="lower right", fontsize=8, handletextpad=0.3)
+ax.legend(loc="lower right", fontsize=8, handletextpad=0.3, frameon=True, framealpha=1,
+          edgecolor="none", facecolor=SURFACE)
 save(fig, "fig1_say_vs_do", {
-    "description": "LLM given a person's Big Five predicts that person's scores. Pearson r averaged across "
-                   "16 self-report and 11 measured-behavior targets, 95% bootstrap CI. HCP Young Adult.",
-    "models": rows, "ridge_ceiling_n1190": ceiling,
-    "note": "Opus 5 was run on 600 people; its matched ridge ceiling is 0.515 / 0.159."})
+    "description": "HCP Young Adult. Inputs are age band, gender and Big Five scores. Mean Pearson r "
+                   "across 16 self-report scales or 11 lab tasks, with 95% participant bootstrap intervals.",
+    "models": rows, "ridge_ceiling_n1190": ridge, "ridge_matched_n600": matched,
+    "note": f"Opus 5 was scored on 600 people. Its matched ridge benchmark is {opus_self:.3f} / "
+            f"{opus_task:.3f} (self-report / lab tasks), using full-cohort out-of-fold predictions."})
 
-# ── Figure 2: what closes the gap (behavior only, 600 test people) ───────────
+# ── Figure 2: added information (lab tasks only, 600 test people) ─────────────
 haiku = summary(RES / "ext_summary_claude-haiku-4-5.csv")
 sonnet = summary(RES / "ext_summary_claude-sonnet-5.csv")
 CONDS = [
-    ("Personality only", "llm_neo", "ridge_neo"),
+    ("Demographics + Big Five", "llm_neo", "ridge_neo"),
     ("+ 16 self-report scales", "llm_selfreport", "ridge_selfreport"),
     ("+ 20 worked examples", "llm_fewshot", None),
-    ("+ table of true trait–behavior r", "llm_card", None),
-    ("+ 3 measured cognitive scores", "llm_anchors", "ridge_anchors"),
+    ("+ source correlations", "llm_card", None),
+    ("+ 3 cognitive scores", "llm_anchors", "ridge_anchors"),
+    ("+ 16 scales and 3 scores", "llm_selfreport_anchors", "ridge_selfreport_anchors"),
 ]
 rows2 = []
 for label, llm_arm, ridge_arm in CONDS:
@@ -143,7 +157,7 @@ for label, llm_arm, ridge_arm in CONDS:
     row["ridge"] = cell(haiku, ridge_arm, "behaviour") if ridge_arm else None
     rows2.append(row)
 
-fig, ax = plt.subplots(figsize=(6.4, 2.9))
+fig, ax = plt.subplots(figsize=(6.4, 3.2))
 grid_x(ax)
 ys = list(range(len(rows2)))[::-1]
 off = {"haiku_4_5": 0.2, "sonnet_5": 0.0, "ridge": -0.2}
@@ -155,14 +169,15 @@ for y, row in zip(ys, rows2):
             dot(ax, c["r"], y + off[key], c["lo"], c["hi"], col[key], hollow=(key == "ridge"))
 ax.set_yticks(ys, [r["condition"] for r in rows2])
 ax.set_xlim(-0.02, 0.42)
-ax.set_xlabel("Behavior prediction (mean r across 11 measures, 600 test people)")
+ax.set_xlabel("Mean r across 11 lab tasks (600 test participants)")
 ax.scatter([], [], s=46, color=BLUE, label="Claude Haiku 4.5")
 ax.scatter([], [], s=46, color=ORANGE, label="Claude Sonnet 5")
-ax.scatter([], [], s=46, color=SURFACE, edgecolors=AQUA, linewidths=1.6, label="Ridge regression, same inputs")
+ax.scatter([], [], s=46, color=SURFACE, edgecolors=AQUA, linewidths=1.6, label="Ridge regression")
 ax.legend(loc="upper right", fontsize=8, handletextpad=0.3)
 save(fig, "fig2_what_closes_gap", {
-    "description": "Behavior prediction when information is added to the Big Five. 95% bootstrap CI. "
-                   "null = arm not run for that model.",
+    "description": "Each row adds information to age band, gender and Big Five separately. Mean r for 11 "
+                   "lab tasks on 600 participants, with 95% bootstrap intervals. The source pool has 590 people. "
+                   "Null indicates an untested arm or no corresponding ridge comparison.",
     "conditions": rows2})
 
 # ── Figure 3: sealed confirmation, brain-decoded profile (236 people) ─────────
@@ -199,20 +214,21 @@ for y, row in zip(ys, rows3):
         dot(ax, c["r"], y + o, c["lo"], c["hi"], color)
 ax.set_yticks(ys, [r["model"] for r in rows3])
 ax.set_xlim(-0.06, 0.30)
-ax.set_xlabel("Gain in behavior prediction (difference in mean r, 95% CI)")
-ax.scatter([], [], s=46, color=BLUE, label="Own profile vs another person's")
-ax.scatter([], [], s=46, color=ORANGE, label="Own profile vs measured personality")
+ax.set_xlabel("Difference in mean r across 11 lab tasks (95% CI)")
+ax.scatter([], [], s=46, color=BLUE, label="Own vs shuffled decoded profile")
+ax.scatter([], [], s=46, color=ORANGE, label="Own vs measured Big Five")
 ax.legend(loc="lower right", fontsize=8, handletextpad=0.3)
 save(fig, "fig3_sealed_brain_profile", {
-    "description": "Pre-specified tests on 236 sealed people: LLM given a text profile decoded from the "
-                   "person's task-fMRI maps. Behavior family, mean r over 11 measures, paired bootstrap CI.",
+    "description": "Task-map holdout (236 eligible). Age band and gender stay fixed. The decoded profile "
+                   "contains Big Five and three cognitive scores. Contrasts compare it to a shuffled decoded "
+                   "profile and to measured Big Five. Mean r over 11 lab tasks, paired 95% bootstrap intervals.",
     "models": rows3})
 
 # ── Figure 4: what the brain adds beyond in-scanner performance (748 dev people) ─
 cf = summary(RES / "confounds_summary.csv")
-ARMS4 = [("Personality", "personality"), ("Task-fMRI maps", "brain"),
-         ("In-scanner task performance", "scanner performance"),
-         ("Performance + maps", "scanner performance + brain")]
+ARMS4 = [("Demographics + Big Five", "personality"), ("Task-fMRI maps alone", "brain"),
+         ("Demographics + scanner scores", "scanner performance"),
+         ("Demographics + scanner scores + maps", "scanner performance + brain")]
 rows4 = [{"information": lab, **cell(cf, arm, "behaviour")} for lab, arm in ARMS4]
 gain = cell(cf, "scanner performance + brain - scanner performance", "behaviour")
 
@@ -225,10 +241,11 @@ for y, row in zip(ys, rows4):
     ax.text(row["hi"] + 0.006, y, f'{row["r"]:.2f}', va="center", fontsize=8, color=INK)
 ax.set_yticks(ys, [r["information"] for r in rows4])
 ax.set_xlim(0, 0.42)
-ax.set_xlabel("Behavior prediction by trained ridge (mean r, 10-fold, 95% CI)")
+ax.set_xlabel("Mean r across 11 lab tasks (10-fold ridge, 95% CI)")
 save(fig, "fig4_brain_vs_performance", {
-    "description": "Development people with complete in-scanner data (n=748). Maps add "
-                   f"{gain['r']:+.3f} [{gain['lo']:+.3f}, {gain['hi']:+.3f}] beyond in-scanner performance.",
+    "description": "Development participants with complete in-scanner data (n=748). Scanner scores refer "
+                   "to 16 measures from scanner tasks. Maps alone exclude demographics. Maps add "
+                   f"{gain['r']:+.3f} [{gain['lo']:+.3f}, {gain['hi']:+.3f}] beyond demographics and performance.",
     "arms": rows4, "maps_beyond_performance": gain})
 
 print("wrote", sorted(p.name for p in OUT.glob("*.png")))
