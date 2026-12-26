@@ -1,6 +1,6 @@
 # What does a language model need to know about a person to predict what they do?
 
-**Raj Thaker** · working paper, not peer reviewed · November 2026 · [PDF](paper/persona-behavior-gap.pdf)
+**Raj Thaker** · working paper, not peer reviewed · November 2026 · [PDF](paper/persona-behavior-gap.pdf) · [Watch Figure 1](https://rajthaker.com/personas/) · [Check the results](#check-the-result)
 
 Given a person's Big Five personality scores, can a language model predict how that person will perform on a task?
 
